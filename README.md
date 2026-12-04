@@ -11,7 +11,7 @@ The repository holds the code that produces the paper's numbers, tables and figu
 | `src/s01`–`s03`, `s07` | data collection: project records, address → parcel → building register, monthly electricity and gas |
 | `src/s04`–`s06` | panel, estimators (stacked DiD, imputation), counterfactual models, benchmark |
 | `src/a_*`, `v*`, `ep_*`, `pi_*` | descriptives, robustness checks, linkage audit, agency comparison |
-| `src/r3_*`, `r4*`, `x08_ep_v3.py` | main event study, sensitivity analysis, benchmark and the remaining reliability checks (`x01`, `x03` hold helpers for `x08`) |
+| `src/r3_*`, `r4*`, `x08*`, `x09*` | main event study, sensitivity analysis, benchmark and the remaining reliability checks (`x01`, `x03` hold helpers for `x08`) |
 | `paper/` | figure and Appendix D scripts; `Supplementary_material_S1.pdf` (analysis history and table-to-file map) |
 | `results/` | aggregate result files behind the paper; no building-level rows |
 | `plan/analysis_plan.md` | analysis plan fixed before the main estimates |
@@ -21,20 +21,25 @@ The analysis history (what was pre-specified, what changed after which results w
 
 ## Tables and figures
 
+Numbering as in the submitted manuscript; Supplementary material S1 (section S1.5) gives the same map.
+
 | Paper | Script | Result file |
 |---|---|---|
 | Fig. 1 | `a_attrition.py` | `a_attrition.csv` |
 | Table 1 | `a_analysed_vs_all.py`, `ep_aggregates.py` | `a_analysed_vs_all.csv`, `ep_use_grade_counts.csv` |
-| Table 2 | `a_balance_within.py`, `v3_balance.py` | `a_balance_within.csv`, `v3_smd.csv`, `v3_table.csv` |
-| Table 3 | `r3_analysis.py`, `r4_analyses.py`, `s04_analysis.py`, `a_gas_daycare.py` | `r3_main.json`, `r4_analyses.json`, `G7_imputation.json`, `a_gas_heated_daycares.json` |
-| Fig. 2 | `r3_analysis.py` | `r3_event_long.csv` (panel b needs building-level data) |
-| Table 4 | `r3_analysis.py`, `r3_honest.py`, `r3_balance.py`, `a_r5_placebo.py`, `r3_es_variants.py` | `r3_main.json`, `r3_honestdid*.csv`, `r3_balance.json`, `a_r5_placebo.csv`, `r3_es_variants.csv` |
-| Fig. 3 | `r3_honest.py` | `r3_honestdid.csv` |
-| Fig. 4 | `r3_benchmark.py`, `v6_benchmark_table.py`, `x08_ep_v3.py` | `r3_benchmark_summary.csv`, `v6_benchmark_table.csv`, `x08_ep_summary.csv` |
-| Fig. 5 | `r3_descriptive.py`, `r3_byyear.py` | `r3_calendar_profile.csv`, `r3_calendar_by_selection_year.csv` |
-| Table 5 | `a_keei_compare.py` | `a_keei_compare.csv` |
-| §4.3–4.4 | `r4b_analyses.py`, `r4c_analyses.py`, `r4d_analyses.py`, `x08_ep_v3.py`, `v5_*.py` | `r4b_analyses.json`, `r4c_mislink_es_summary.csv`, `r4d_analyses.json`, `x08_ep_summary.csv`, `v5_*.{csv,json}` |
-| Appendix D | `paper/make_appD.py` | inputs listed in the script |
+| Table 2 | `a_balance_within.py`, `v3_balance.py`, `a_cohort_split.py` | `a_balance_within.csv`, `v3_smd.csv`, `v3_table.csv`, `a_cohort_split.json` |
+| Table 3 | `r3_analysis.py`, `s04_analysis.py`, `a_gas_daycare.py` | `r3_main.json`, `G7_imputation.{csv,json}`, `a_gas_heated_daycares.json` |
+| Fig. 2, Table D.1 | `r3_benchmark.py`, `v6_benchmark_table.py`, `x09_es_benchmark.py` | `r3_benchmark_summary.csv`, `v6_benchmark_table.csv`, `x09_es_benchmark_summary.json`, `x09_es_benchmark_reps.csv` |
+| §4.2, fit criterion | `x08_ep_v3.py`, `x08b_fit_split.py` | `x08_ep_summary.csv`, `x08_ep_ashrae_summary.csv`, `x08b_fit_split_summary.csv` |
+| Fig. 3 | `r3_descriptive.py`, `r3_byyear.py` | `r3_calendar_profile.csv`, `r3_calendar_by_selection_year.csv` |
+| Fig. 4 | `r3_analysis.py` | `r3_event_long.csv` (panel b needs building-level data) |
+| Table 4 | `r3_analysis.py`, `r3_honest.py`, `r3_balance.py`, `a_r5_placebo.py`, `r3_es_variants.py`, `r4b`–`r4d_analyses.py`, `v5_*.py` | `r3_main.json`, `r3_honestdid*.csv`, `r3_balance.json`, `a_r5_placebo.csv`, `r3_es_variants.csv`, `r4b_analyses.json`, `r4c_mislink_es_summary.csv`, `r4d_analyses.json`, `v5_*.{csv,json}` |
+| Fig. 5 | `r3_honest.py` | `r3_honestdid.csv` |
+| Tables D.2–D.4 | `paper/make_appD.py` and the scripts above | inputs listed in the script and in S1 |
+| Table D.5 | `r3_benchmark.py`, `x08c_ownhist_by_start.py` | `x08c_ownhist_by_start_summary.csv` |
+| Table D.7 | `a_keei_compare.py` | `a_keei_compare.csv` |
+
+`x08b`, `x08c` and `x09` were added after the main results were known (post hoc in S1); they reuse the benchmark's draws and write their building-level files (`x08b_fit_split.csv`, `x08c_ownhist_by_start.csv`) to `results/` without distributing them.
 
 ## Running
 

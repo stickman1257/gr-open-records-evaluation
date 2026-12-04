@@ -20,7 +20,8 @@ $PY src/r3_analysis.py
 $HONEST src/r3_honest.py
 $HONEST src/r3_honest_sd_fine.py
 for s in r3_es_variants r3_balance r3_benchmark r3_descriptive r3_byyear \
-         r4_analyses r4b_analyses r4c_analyses r4d_analyses r4e_crosswalk x08_ep_v3; do
+         r4_analyses r4b_analyses r4c_analyses r4d_analyses r4e_crosswalk x08_ep_v3 x08b_fit_split \
+         x08c_ownhist_by_start x09_es_benchmark; do
   $PY src/$s.py
 done
 

@@ -7,3 +7,8 @@ results/log_*
 .DS_Store
 paper/figs/
 paper/appendix_D_r3.tex
+results/x08b_fit_split.csv
+results/x08c_ownhist_by_start.csv
+results/x08_ep_ashrae.csv
+results/r3_benchmark_bldgap.csv
+results/r3_building_gaps.csv

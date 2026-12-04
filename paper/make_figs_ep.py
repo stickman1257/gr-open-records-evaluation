@@ -94,21 +94,24 @@ def fig_sensitivity_r3():
 
 
 def fig_benchmark_r3():
-    """Fig. 4 (R3): estimate at a true effect of zero, 500 replications (results/r3_benchmark_summary.csv) for the five methods"""
+    """Fig. 2: estimate at a true effect of zero, 500 replications (results/r3_benchmark_summary.csv; event study: x09_es_benchmark_summary.json)"""
     R = pd.read_csv(RES / "r3_benchmark_summary.csv"); R = R[R.subset.str.startswith("reps 0..4")].set_index("estimator")
     V = pd.read_csv(RES / "v6_benchmark_table.csv").set_index("estimator")
+    import json; j = json.loads((RES / "x09_es_benchmark_summary.json").read_text())["0.0"]   # event study, health posts (post hoc, 2026-12-04)
+    ES = pd.DataFrame({"bias_log": [j["mean_log"]], "mc_se": [j["mc_se"]]}, index=["es"])
     rows = [("naive", "Before–after", 0, R), ("dd", "Degree-day baseline", 0, R), ("gb", "Gradient boosting (100 rep.)", 0, V),
             ("sdid", "Synthetic DiD (100 rep.)", 1, V), ("did_usefe", "Stacked DiD, type × month", 1, R), ("did", "Stacked DiD, province × month", 1, R),
-            ("imp", "Imputation", 1, R), ("mvi", "Imputation, degree-day slopes (100 rep.)", 1, V)]
-    fig = plt.figure(figsize=(W, 2.5)); a = fig.add_axes([0.41, 0.19, 0.57, 0.78]); y = np.arange(len(rows))[::-1]
-    a.axvline(0, color=MID, lw=0.6); a.axhspan(4.5, 7.6, color="0.93", lw=0, zorder=0)
+            ("imp", "Imputation", 1, R), ("mvi", "Imputation, degree-day slopes (100 rep.)", 1, V),
+            ("es", "Event study, health posts (main estimator)", 1, ES)]
+    fig = plt.figure(figsize=(W, 2.75)); a = fig.add_axes([0.41, 0.17, 0.57, 0.80]); y = np.arange(len(rows))[::-1]
+    a.axvline(0, color=MID, lw=0.6); a.axhspan(5.5, 8.6, color="0.93", lw=0, zorder=0)
     for yi, (k, _, kind, T) in zip(y, rows):
         m, se = T.loc[k, "bias_log"], T.loc[k, "mc_se"]
         c = 100 * (np.exp(m) - 1); lo, hi = 100 * (np.exp(m - 1.96 * se) - 1), 100 * (np.exp(m + 1.96 * se) - 1)
         a.errorbar(c, yi, xerr=[[c - lo], [hi - c]], fmt="o", ms=5, mfc=["white", INK][kind], mec=INK, mew=0.8, ecolor=INK, elinewidth=0.8, capsize=2.5)
-    a.text(2.8, 7.35, "no comparison group", fontsize=7.5, va="top", ha="right", style="italic")
+    a.text(2.8, 8.35, "no comparison group", fontsize=7.5, va="top", ha="right", style="italic")
     a.text(-14.6, -0.45, "with comparison group", fontsize=7.5, va="bottom", ha="left", style="italic")
-    a.set_yticks(y); a.set_yticklabels([r[1] for r in rows], fontsize=8); a.set_ylim(-0.6, 7.6); a.set_xlim(-15, 3); a.set_xticks([-12, -9, -6, -3, 0, 3])
+    a.set_yticks(y); a.set_yticklabels([r[1] for r in rows], fontsize=8); a.set_ylim(-0.6, 8.6); a.set_xlim(-15, 3); a.set_xticks([-12, -9, -6, -3, 0, 3])
     a.set_xlabel("estimated change when the true effect is zero (%)", fontsize=8); _clean(a); a.tick_params(axis="y", length=0); a.tick_params(axis="x", labelsize=8)
     _finish(fig, "fig_benchmark_r3.pdf")
 
