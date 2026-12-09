@@ -32,7 +32,7 @@ Numbering as in the submitted manuscript; Supplementary material S1 (section S1.
 | Fig. 2, Table D.1 | `r3_benchmark.py`, `v6_benchmark_table.py`, `x09_es_benchmark.py` | `r3_benchmark_summary.csv`, `v6_benchmark_table.csv`, `x09_es_benchmark_summary.json`, `x09_es_benchmark_reps.csv` |
 | §4.2, fit criterion | `x08_ep_v3.py`, `x08b_fit_split.py` | `x08_ep_summary.csv`, `x08_ep_ashrae_summary.csv`, `x08b_fit_split_summary.csv` |
 | Fig. 3 | `r3_descriptive.py`, `r3_byyear.py` | `r3_calendar_profile.csv`, `r3_calendar_by_selection_year.csv` |
-| Fig. 4 | `r3_analysis.py` | `r3_event_long.csv` (panel b needs building-level data) |
+| Fig. 4 | `r3_analysis.py` | `r3_event_long.csv` (panel a). Panel b is drawn from a building-level file that is not distributed; its median and the numbers of large falls and rises are in `r3_main.json` (`distribution`) and `r4d_analyses.json` |
 | Table 4 | `r3_analysis.py`, `r3_honest.py`, `r3_balance.py`, `a_r5_placebo.py`, `r3_es_variants.py`, `r4b`–`r4d_analyses.py`, `v5_*.py` | `r3_main.json`, `r3_honestdid*.csv`, `r3_balance.json`, `a_r5_placebo.csv`, `r3_es_variants.csv`, `r4b_analyses.json`, `r4c_mislink_es_summary.csv`, `r4d_analyses.json`, `v5_*.{csv,json}` |
 | Fig. 5 | `r3_honest.py` | `r3_honestdid.csv` |
 | Tables D.2–D.4 | `paper/make_appD.py` and the scripts above | inputs listed in the script and in S1 |
