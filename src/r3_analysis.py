@@ -225,6 +225,8 @@ def main():
     po = Ec[(Ec.ym > Ec.end_ym) & (mi(Ec.ym) <= mi(Ec.end_ym) + 12)].copy(); po["low"] = po.kwh < 0.25 * po.pid.map(pre_med)
     low = po.groupby("pid").low.sum(); bt["low_post_months"] = bt.pid.map(low).fillna(0).astype(int)
     bt.to_csv(RES / "r3_building_gaps.csv", index=False)
+    edges = np.r_[-np.inf, np.arange(-80, 81, 10), np.inf]   # Fig. 4(b): buildings by 10-point interval; first and last rows are the changes beyond -80% and +80%
+    pd.DataFrame(dict(low_pct=edges[:-1], high_pct=edges[1:], buildings=np.histogram(100 * bt.pct, bins=edges)[0])).replace([-np.inf, np.inf], np.nan).to_csv(RES / "r3_fig4b_bins.csv", index=False)
     big = set(bt[bt.pct <= -0.5].pid)
     S = imp_setup(B, E, treated_keep=TREATED_HEAD - big); r = imp_estimate(S, B, kinds=("plain_sig",))
     hcs = hc.reindex(bt.pid).to_numpy(); bt["heat"] = hcs

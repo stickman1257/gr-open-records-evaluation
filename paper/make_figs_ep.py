@@ -57,7 +57,8 @@ def fig_flow():
 
 
 def fig_event_long():
-    """Fig. 2 (R3): (a) long stacked event study, health posts, municipality-clustered 95% intervals (results/r3_event_long.csv);"""
+    """Fig. 4: (a) long stacked event study, health posts, municipality-clustered 95% intervals (results/r3_event_long.csv);
+    (b) building-level changes by 10-point interval (results/r3_fig4b_bins.csv) and their median (results/r3_main.json)"""
     fig = plt.figure(figsize=(W, 2.6))
     a = fig.add_axes([0.075, 0.20, 0.56, 0.68]); b = fig.add_axes([0.715, 0.20, 0.27, 0.68])
     S = pd.read_csv(RES / "r3_event_long.csv"); S = S[S.cluster == "sigungu"].copy(); S["x"] = (S.a + S.b) / 2
@@ -71,9 +72,11 @@ def fig_event_long():
     a.set_xlim(-37, 25); a.set_ylim(-40, 25); a.set_xlabel("months before start of works / after completion", fontsize=8); a.set_ylabel("change in electricity (%)", fontsize=8)
     a.legend(frameon=False, fontsize=7, loc="lower left", handletextpad=0.2, borderaxespad=0.2, ncol=3); a.set_title("(a) Health posts against comparison buildings", fontsize=9, loc="left")
     _clean(a); a.tick_params(labelsize=8)
-    G = pd.read_csv(RES / "r3_building_gaps.csv"); v = 100 * G.pct.clip(-80, 80)
-    b.hist(v, bins=np.arange(-80, 81, 10), color=LIGHT, edgecolor=INK, lw=0.6); b.axvline(0, color=MID, lw=0.6)
-    b.axvline(100 * float(G.pct.median()), color=INK, lw=0.8, ls=(0, (2, 2)))
+    # panel (b) is drawn from released aggregates: buildings by 10-point interval and the median
+    import json; n = pd.read_csv(RES / "r3_fig4b_bins.csv").buildings.to_numpy()
+    n = np.r_[n[0] + n[1], n[2:-2], n[-2] + n[-1]]   # changes beyond -80% and +80% are counted in the end intervals
+    b.bar(np.arange(-80, 80, 10), n, width=10, align="edge", color=LIGHT, edgecolor=INK, lw=0.6); b.axvline(0, color=MID, lw=0.6)
+    b.axvline(100 * json.loads((RES / "r3_main.json").read_text())["distribution"]["median_pct"], color=INK, lw=0.8, ls=(0, (2, 2)))
     b.set_xlabel("building-level change (%)", fontsize=8); b.set_ylabel("buildings", fontsize=8); b.set_title("(b) Distribution", fontsize=9, loc="left")
     b.set_xticks([-80, -40, 0, 40, 80]); _clean(b); b.tick_params(labelsize=8)
     _finish(fig, "fig_event_long.pdf")
