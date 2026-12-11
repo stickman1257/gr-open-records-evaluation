@@ -18,7 +18,7 @@ h = G7[("imputation_health_only", "elec")]
 S = pd.read_csv(RES / "r3_benchmark_summary.csv"); S = S[S.subset.str.startswith("reps 0..4")].set_index("estimator")
 V = pd.read_csv(RES / "v6_benchmark_table.csv").set_index("estimator")
 rows = [("Before--after", "naive", "no"), ("Degree-day baseline", "dd", "no"), ("Gradient boosting$^{a}$", "gb", "no"), ("Synthetic DiD$^{a}$", "sdid", "yes"),
-        ("Stacked DiD, type $\\times$ month", "did_usefe", "yes"), ("Stacked DiD, province $\\times$ month", "did", "yes"), ("Imputation (original specification)", "imp", "yes"),
+        ("Stacked DiD, type $\\times$ month", "did_usefe", "yes"), ("Stacked DiD, province $\\times$ month", "did", "yes"), ("Imputation estimator", "imp", "yes"),
         ("Imputation with degree-day slopes$^{a}$", "mvi", "yes")]
 t1 = []
 for lab, k, cg in rows:
@@ -28,19 +28,26 @@ for lab, k, cg in rows:
         r = V.loc[k]; se = r.mc_se; b = np.exp(r.bias_log) - 1; lo = np.exp(r.bias_log - 1.96 * se) - 1; hi = np.exp(r.bias_log + 1.96 * se) - 1; rm = r.rmse_log
     v = V.loc[k]
     t1.append(f"{lab} & {cg} & {m(b)} & {ci(lo, hi)} & {rm:.3f} & {v.size_tau0:.2f} & {v.power_minus10:.2f}\\\\")
-n500 = int(S.loc["imp", "reps"]); npseudo = float(V.loc["imp", "mean_n_pseudo"])
+event_study = json.loads((RES / "x09_es_benchmark_summary.json").read_text())
+null = event_study["0.0"]
+minus_ten = event_study["-0.1"]
+t1.append(
+    f"Event study$^{{b}}$ & yes & {mm(null['mean_pct'])} & "
+    f"{mm(null['mc_lo_pct'])}, {mm(null['mc_hi_pct'])} & "
+    f"{null['rmse_log']:.3f} & {null['reject_all']:.2f} & {minus_ten['reject_all']:.2f}\\\\"
+)
 D1 = r"""\begin{table}[h]
-\caption{Benchmark on non-retrofitted programme buildings, electricity. Bias: estimated change at a true effect of zero, mean over %d replications with its 95\%% Monte Carlo interval ($^{a}$100 replications). Rejects: share of the 100 replications of the earlier run whose 95\%% interval excludes zero, at a true effect of zero and of $-10\%%$ (on average %.1f pseudo-retrofitted buildings).}\label{tab:bench}
-\centering\footnotesize
-%% src: results/r3_benchmark_summary.csv (subset reps 0..%d: bias_pct, mc_lo_pct, mc_hi_pct, rmse_log); results/v6_benchmark_table.csv (gb, sdid, mvi: bias_log, mc_se, rmse_log; all rows: size_tau0, power_minus10, mean_n_pseudo)
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcrrrrr@{}}
+\caption{Benchmark on placebo retrofits of comparison buildings (electricity). Rejection rates are based on the first 100 replications for all methods except the event study, which uses all 500 replications. A replication counts as a rejection if its 95\% interval excludes zero. Bias and RMSE (root-mean-square error) refer to the zero-effect scenario and use 500 replications unless marked $^{a}$ (100). $^{b}$Health posts only (mean 42 placebo retrofits), municipality-clustered intervals, added post hoc.}\label{tab:bench}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcrrrrr@{}}
 \toprule
- & Comparison & Bias & Monte Carlo & RMSE & \multicolumn{2}{c}{Rejects at true effect}\\
-Method & group & (\%%) & 95\%% interval & (log) & 0 & $-10\%%$\\
+ & Comparison & Bias & Monte Carlo & RMSE & \multicolumn{2}{c}{Rejection rate}\\
+Method & group & (\%) & 95\% interval & (log) & 0 & $-10\%$\\
 \midrule
-""" % (n500, npseudo, n500 - 1) + "\n".join(t1) + r"""
+""" + "\n".join(t1) + r"""
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \end{table}
 \emph{Before--after} compares the same calendar months before and after the works; the \emph{degree-day baseline} and \emph{gradient boosting} predict post-works use from a model of the building's pre-works use and the weather. The high rejection rates of the first three methods at $-10\%$ reflect their bias, not power.
 """
