@@ -1,0 +1,30 @@
+{
+ "-0.1": {
+  "reps": 500,
+  "mean_log": -0.13018892490971,
+  "mc_se": 0.004249785133963049,
+  "mean_pct": -12.2070447509665,
+  "mc_lo_pct": -12.935285913636353,
+  "mc_hi_pct": -11.47271231243855,
+  "rmse_log": 0.0981260723494059,
+  "reject_all": 0.344,
+  "reject_first100": 0.33,
+  "coverage": 0.928,
+  "pretrend_reject_share": 0.74,
+  "n_treated_mean": 41.986
+ },
+ "0.0": {
+  "reps": 500,
+  "mean_log": -0.02482840925188419,
+  "mc_se": 0.0042497851339630315,
+  "mean_pct": -2.4522719455183806,
+  "mc_lo_pct": -3.2614287929293218,
+  "mc_hi_pct": -1.6363470138206604,
+  "rmse_log": 0.09812607234940562,
+  "reject_all": 0.072,
+  "reject_first100": 0.09,
+  "coverage": 0.928,
+  "pretrend_reject_share": 0.74,
+  "n_treated_mean": 41.986
+ }
+}

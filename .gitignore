@@ -1,0 +1,14 @@
+# Local inputs, downloads, logs and computed outputs
+/data/
+/results/
+/manifests/
+*.npz
+*.npy
+*.env
+
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
