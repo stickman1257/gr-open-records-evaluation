@@ -4,11 +4,11 @@ This repository provides code and selected results for the evaluation of South K
 
 ## Public files
 
-The [14 December 2026 submission snapshot](https://github.com/stickman1257/gr-open-records-evaluation/tree/energy-policy-submission-20261214-rev01) includes the following materials.
+The [submission snapshot](https://github.com/stickman1257/gr-open-records-evaluation/tree/energy-policy-submission-20261214-rev01) preserves the files cited in the paper.
 
-- The [original analysis plan](plan/analysis_plan.md) is the file identified by its SHA-256 hash in Supplementary material S1.1. It predates the main estimates. The decision log mentioned in that file is internal. S1 describes subsequent changes to the design.
+- The [analysis plan summary](plan/analysis_plan.md) explains how the design changed. The [original plan](https://github.com/stickman1257/gr-open-records-evaluation/blob/5aa36c5a8817c859f1319f37c05973018f56c26b/plan/analysis_plan.md) matches the SHA-256 checksum in Supplementary material S1.1.
 - The [collection manifest](manifests/electricity_archives_202311_202510.csv) records filenames, sizes and checksums for 24 monthly electricity archives from November 2023 to October 2025.
-- The [results directory](results/) contains 44 files of aggregate statistics and benchmark results for the final panel. The files can be read without retrieving any source records. The [checksum list](SHA256SUMS) covers the plan, the manifest and every published result file.
+- The [results directory](results/) contains 44 files of aggregate statistics and benchmark results for the final panel. The files can be read without retrieving any source records. The [checksum list](SHA256SUMS) covers the summary, the manifest and every published result file.
 - The [source code](src/) and the instructions below describe collection and analysis. Raw records, project-level collection logs, sampling lists, the project–parcel–register crosswalk, building-level measurements and individual building changes are excluded. Retrieving source data requires personal service credentials. Providers may revise historical data.
 
 ## Checks on the reported values
